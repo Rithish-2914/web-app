@@ -20,6 +20,7 @@ import { catchError, map, Observable, of, switchMap, throwError } from 'rxjs';
 import { SettingsService } from 'app/settings/settings.service';
 import { BYPASS_HTTP_CACHE } from 'app/core/http/cache.interceptor';
 import { HANDLE_HTTP_ERROR_LOCALLY, HANDLE_SESSION_EXPIRY } from 'app/core/http/error-handler.interceptor';
+import { ScheduledReport } from './scheduled-reports/scheduled-report.model';
 
 /**
  * Organization service.
@@ -440,6 +441,21 @@ export class OrganizationService {
    */
   updateCurrencies(currencies: any[]): Observable<any> {
     return this.http.put('/currencies', { currencies });
+  }
+
+  /**
+   * @returns {Observable<{ pageItems: ScheduledReport[] }>} Reports that are sent by email on a schedule.
+   */
+  getScheduledReports(): Observable<{ pageItems: ScheduledReport[] }> {
+    return this.http.get<{ pageItems: ScheduledReport[] }>('/reportmailingjobs');
+  }
+
+  /**
+   * @param {string} id ID of the scheduled report.
+   * @returns {Observable<ScheduledReport>} Scheduled report.
+   */
+  getScheduledReport(id: string): Observable<ScheduledReport> {
+    return this.http.get<ScheduledReport>(`/reportmailingjobs/${id}`);
   }
 
   /**
